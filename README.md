@@ -2,9 +2,17 @@
 
 Fork do [Peanuts Native](https://github.com/igawa6/peanuts-native) com uma opção de **golpes por posição** para Pokémon Legends Z-A no Android.
 
-**[Baixar o APK v2 para Android arm64](https://github.com/Kalenskir/peanuts-native/releases/download/za-position-v0.1.11.2/Peanuts-ZA-Position-v2.apk)** · [Notas da versão e código-fonte da build](https://github.com/Kalenskir/peanuts-native/releases/tag/za-position-v0.1.11.2)
+**[Baixar o APK v0.1.11.3 para Android arm64](https://github.com/Kalenskir/peanuts-native/releases/download/za-position-v0.1.11.3/Peanuts-ZA-Position-v0.1.11.3.apk)** · [Release e código-fonte](https://github.com/Kalenskir/peanuts-native/releases/tag/za-position-v0.1.11.3) · [APK v2 anterior](https://github.com/Kalenskir/peanuts-native/releases/tag/za-position-v0.1.11.2)
 
-Esta edição de teste aparece como **Peanuts ZA Position 2** e instala ao lado do Peanuts oficial. As duas instalações têm seus próprios dados. Para usar um save existente, exporte uma cópia e importe-a no app de teste.
+A v0.1.11.3 é a primeira com assinatura fixa e aparece como **Peanuts ZA Position**. Ela instala ao lado da v2 e do Peanuts oficial. Nas próximas versões dessa série, instale o APK por cima para manter os saves, os mods e as configurações. O jogo compilado pode ser reaproveitado enquanto continuar compatível com o runtime e os shaders.
+
+## Migrar da v2
+
+1. Feche o jogo. Na **v2**, segure a capa de Pokémon Legends Z-A e use **Saves → Back up saves**. Guarde o ZIP ou a pasta de backup em um local acessível aos dois apps.
+2. Ainda na **v2**, use **Storage → Export pack…** para exportar o pacote do jogo já compilado. Mantenha a mesma `.nup` e o mesmo update de Pokémon Legends Z-A.
+3. Instale a **v0.1.11.3**. Adicione a mesma `.nup` à biblioteca e use **Import pack…** na tela de preparação do jogo. Se o jogo já estiver preparado, a opção fica em **Storage**.
+4. Na **v0.1.11.3**, use **Saves → Import save** e selecione o backup. Reinstale os mods que você usa e aguarde a build com mods, se o Peanuts pedir. O pack exportado não inclui o save nem substitui seus mods.
+5. Abra o jogo e confira seu progresso antes de decidir se quer remover a v2.
 
 ## Como ativar Golpes por posição
 
