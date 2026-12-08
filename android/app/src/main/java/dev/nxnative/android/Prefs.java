@@ -90,6 +90,13 @@ final class Prefs {
     static boolean ownPadMap(Context c, String titleId) { return of(c).contains(gameKey("pad_map", titleId)); }
     /** null: back to Default (follows Settings) */
     static void padMap(Context c, String titleId, String spec) { put(c, gameKey("pad_map", titleId), spec); }
+    static boolean hasBattleFacePositions(String titleId) { return "0100F43008C44000".equalsIgnoreCase(titleId); }
+    static boolean battleFacePositions(Context c, String titleId) {
+        return hasBattleFacePositions(titleId) && of(c).getBoolean(gameKey("battle_face_positions", titleId), true);
+    }
+    static void battleFacePositions(Context c, String titleId, boolean on) {
+        of(c).edit().putBoolean(gameKey("battle_face_positions", titleId), on).commit();
+    }
 
     /** Game settings › Display (per game): false = Fit (keep aspect, letterboxed; the default), true = Stretch to screen (DM_VK_STRETCH=1: the picture fills the display) */
     /** Settings › Screen rotation: false = Landscape (the default: the game window is locked to landscape on a phone), true = Automatic (no orientation request, the window follows the display, portrait too) */
