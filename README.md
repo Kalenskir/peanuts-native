@@ -1,3 +1,28 @@
+# Peanuts ZA Position
+
+Fork do [Peanuts Native](https://github.com/igawa6/peanuts-native) com uma opção de **golpes por posição** para Pokémon Legends Z-A no Android.
+
+**[Baixar o APK v2 para Android arm64](https://github.com/Kalenskir/peanuts-native/releases/download/za-position-v0.1.11.2/Peanuts-ZA-Position-v2.apk)** · [Notas da versão e código-fonte da build](https://github.com/Kalenskir/peanuts-native/releases/tag/za-position-v0.1.11.2)
+
+Esta edição de teste aparece como **Peanuts ZA Position 2** e instala ao lado do Peanuts oficial. As duas instalações têm seus próprios dados. Para usar um save existente, exporte uma cópia e importe-a no app de teste.
+
+## Como ativar Golpes por posição
+
+1. Abra **Peanuts ZA Position 2** e segure a capa de **Pokémon Legends Z-A**.
+2. Na ficha do jogo, abra **Game → Controls**.
+3. Ligue **Battle moves by position**. A opção vem ligada por padrão. Se o jogo já estiver aberto, feche-o por completo e inicie-o novamente.
+4. Com um controle físico, segure **ZL** e deixe **ZR** solto. Os quatro botões frontais passam a acionar os golpes pela posição física. Ao soltar ZL ou pressionar ZR, volta o mapeamento configurado.
+
+Para testar com o mod Cyndaquil, use a **V26D16 padrão do Peanuts**, sem a variante que muda o HUD Xbox. Nesse caso, as posições do HUD original são a referência para os quatro golpes.
+
+## Contribuições deste fork
+
+- **[Kalenskir](https://github.com/Kalenskir)** dirigiu o projeto, escreveu os prompts, definiu os requisitos e testou as builds no celular.
+- **OpenAI Codex (ChatGPT)** criou o fork a pedido de Kalenskir e implementou todas as alterações específicas desta edição, incluindo o remapeamento, o interruptor de controle, os testes automatizados e o fluxo de compilação do APK.
+- **[Peanuts Native](https://github.com/igawa6/peanuts-native)** é o projeto original. A lógica de golpes por posição foi adaptada do comportamento do **[ZA Recomp](https://github.com/Hexveil404/PokeZ-ARecomp/blob/fefec268d064beac420c117c9e78929d999b3dd9/runtime/hle/input.c#L197-L223)**. Os créditos e as licenças dos projetos de origem continuam aplicáveis.
+
+---
+
 <h1 align="center">Peanuts Native</h1>
 
 <p align="center">
