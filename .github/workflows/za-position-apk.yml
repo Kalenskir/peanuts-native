@@ -20,10 +20,27 @@ jobs:
         run: |
           sudo apt-get update
           sudo apt-get install -y zsh ninja-build clang
-          sdkmanager "platforms;android-36" "ndk;28.2.13676358" "cmake;3.22.1"
-          echo "ANDROID_NDK_HOME=$ANDROID_HOME/ndk/28.2.13676358" >> "$GITHUB_ENV"
-          echo "JAVA_HOME=$JAVA_HOME_17_X64" >> "$GITHUB_ENV"
-          dotnet --list-sdks
+          export JAVA_HOME="${JAVA_HOME_17_X64:-$JAVA_HOME}"
+          sdk_root="${ANDROID_HOME:-$RUNNER_TEMP/android-sdk}"
+          sdkmanager=$(find "$sdk_root/cmdline-tools" -path '*/bin/sdkmanager' -type f 2>/dev/null | sort -V | tail -1 || true)
+          if [ -z "$sdkmanager" ]; then
+            curl -fsSL https://dl.google.com/android/repository/commandlinetools-linux-13114758_latest.zip -o "$RUNNER_TEMP/sdk-tools.zip"
+            mkdir -p "$sdk_root/cmdline-tools"
+            unzip -q "$RUNNER_TEMP/sdk-tools.zip" -d "$RUNNER_TEMP/sdk-tools"
+            mv "$RUNNER_TEMP/sdk-tools/cmdline-tools" "$sdk_root/cmdline-tools/latest"
+            sdkmanager="$sdk_root/cmdline-tools/latest/bin/sdkmanager"
+          fi
+          (yes || true) | "$sdkmanager" --sdk_root="$sdk_root" --licenses >/dev/null
+          "$sdkmanager" --sdk_root="$sdk_root" "platforms;android-36" "build-tools;36.0.0" "ndk;28.2.13676358" "cmake;3.22.1"
+          echo "ANDROID_HOME=$sdk_root" >> "$GITHUB_ENV"
+          echo "ANDROID_SDK_ROOT=$sdk_root" >> "$GITHUB_ENV"
+          echo "ANDROID_NDK_HOME=$sdk_root/ndk/28.2.13676358" >> "$GITHUB_ENV"
+          echo "JAVA_HOME=$JAVA_HOME" >> "$GITHUB_ENV"
+          if ! dotnet --list-sdks | grep -q '^10\.'; then
+            curl -fsSL https://dot.net/v1/dotnet-install.sh -o "$RUNNER_TEMP/dotnet-install.sh"
+            bash "$RUNNER_TEMP/dotnet-install.sh" --channel 10.0 --install-dir "$RUNNER_TEMP/dotnet"
+            echo "$RUNNER_TEMP/dotnet" >> "$GITHUB_PATH"
+          fi
       - name: Test controller input
         run: |
           cc -std=gnu11 -I dm/host dm/host/tests/t_android_input.c -lm -o "$RUNNER_TEMP/test-input"
