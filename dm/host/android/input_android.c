@@ -150,6 +150,10 @@ static int take(int device, const char *name, int labelled) {   // under g_mu
     if (!had) {
         const char *e = getenv("DM_PAD_LABELLED");
         g_labelled[p] = e ? atoi(e) : labelled; memset(&g_pad[p], 0, sizeof g_pad[p]); g_pad[p].map = pad_map();   // 1: all four face buttons by label; 2: A and B by label, X and Y by position
+        const char *game = getenv("DM_GUEST_VULKAN");
+        const char *positions = getenv("DM_BATTLE_FACE_POSITIONS");
+        g_pad[p].battle_face_positions = game && !strcmp(game, "0100F43008C44000") &&
+                                          (!positions || strcmp(positions, "0"));
         g_since[p] = now_ns();
         dm_pad_players(pad_slot_mask(&g_slots));
         LOG("input: device %d (%s) is player %d%s", device, name && *name ? name : "unnamed", p + 1, g_labelled[p] == 1 ? ", face buttons by label" : g_labelled[p] == 2 ? ", A and B by label, X and Y by position" : "");

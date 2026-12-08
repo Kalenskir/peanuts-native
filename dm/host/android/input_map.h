@@ -39,6 +39,9 @@ typedef struct {
     float lx, ly, rx, ry;          // sticks as Android reports them (-1..1, y down)
     float hat_x, hat_y, lt, rt;    // D-pad hat (-1, 0, 1) and the triggers (0..1)
     int lt_on, rt_on;              // the triggers as ZL / ZR, with hysteresis
+    int battle_face_positions;    // use physical face positions while ZL alone is held
+    int face_labelled;
+    unsigned face_held;            // physical A, B, X, Y in source-index order
 } nxin_pad;
 int nxin_pad_key(nxin_pad *p, int keycode, int down, int labelled);   // 1 when the key is a pad button or a mapped source (the launcher then consumes the event)
 uint64_t nxin_pad_button(const nxin_pad *p, int keycode, int labelled);   // the Switch button a key presses on this pad (its map first), 0 for none

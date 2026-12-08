@@ -182,6 +182,33 @@ static void t_map(void) {
     for (int i = 0; i < NXIN_SRC_N; i++) CHECK(nxin_src_of_key(src_keys[i]) == i, "source %s", nxin_src_names[i]);
     for (int i = 0; i < 16; i++) { char spec[32]; snprintf(spec, sizeof spec, "BUTTON_A=%s", nxin_switch_names[i]); nxin_map_parse(&m, spec, bad, sizeof bad); CHECK(m.to[0] == 1ull << i, "%s", spec); }
 }
+static void t_battle_face_positions(void) {
+    nxin_map map;
+    nxin_map_parse(&map, "BUTTON_A=A,BUTTON_B=B,BUTTON_X=X,BUTTON_Y=Y", NULL, 0);
+    nxin_pad pad = {.map = &map, .battle_face_positions = 1};
+    const int physical[] = {AK_BUTTON_A, AK_BUTTON_B, AK_BUTTON_X, AK_BUTTON_Y};
+    const uint64_t normal[] = {DM_BTN_A, DM_BTN_B, DM_BTN_X, DM_BTN_Y};
+    const uint64_t position[] = {DM_BTN_B, DM_BTN_A, DM_BTN_Y, DM_BTN_X};
+    uint64_t buttons;
+    int32_t lx, ly, rx, ry;
+    for (int i = 0; i < 4; i++) {
+        nxin_pad_key(&pad, physical[i], 1, 1);
+        nxin_pad_out(&pad, .1f, &buttons, &lx, &ly, &rx, &ry);
+        CHECK(buttons == normal[i], "normal mapping outside aim");
+        nxin_pad_axis(&pad, AA_LTRIGGER, 1);
+        nxin_pad_out(&pad, .1f, &buttons, &lx, &ly, &rx, &ry);
+        CHECK(buttons == (position[i] | DM_BTN_ZL), "positional mapping while aiming");
+        nxin_pad_key(&pad, AK_BUTTON_R2, 1, 1);
+        nxin_pad_out(&pad, .1f, &buttons, &lx, &ly, &rx, &ry);
+        CHECK(buttons == (normal[i] | DM_BTN_ZL | DM_BTN_ZR), "normal mapping while aiming a throw");
+        nxin_pad_key(&pad, AK_BUTTON_R2, 0, 1);
+        nxin_pad_axis(&pad, AA_LTRIGGER, 0);
+        nxin_pad_key(&pad, physical[i], 0, 1);
+        nxin_pad_out(&pad, .1f, &buttons, &lx, &ly, &rx, &ry);
+        CHECK(buttons == 0, "releasing both inputs clears the state");
+    }
+}
+
 static void t_fit(void) {
     int r[4];
     vka_fit_rect(2400, 1080, 1920, 1080, 0, 100, 5000, 5000, r); CHECK(r[0] == 240 && r[1] == 0 && r[2] == 1920 && r[3] == 1080, "fit, centred: %d %d %d %d", r[0], r[1], r[2], r[3]);
@@ -197,7 +224,7 @@ static void t_fit(void) {
     vka_fit_rect(2400, 1080, 1920, 1080, 0, 0, 5000, 5000, r); CHECK(r[2] == 1920 && r[3] == 1080, "0 (unset) reads as 100");
 }
 int main(void) {
-    t_map(); t_fit();
+    t_map(); t_battle_face_positions(); t_fit();
     t_keys(); t_pad(); t_anti_dz(); t_touch(); t_layout(); t_motion(); t_shake();   // PEANUTS(upstream-candidate)
     if (fails) { printf("t_android_input: %d failures\n", fails); return 1; }
     printf("t_android_input: ok\n");

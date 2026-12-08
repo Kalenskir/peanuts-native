@@ -62,6 +62,12 @@ static uint64_t mapped(const nxin_map *m, int src, uint64_t def) { return m && s
 uint64_t nxin_pad_button(const nxin_pad *p, int k, int labelled) { return mapped(p->map, nxin_src_of_key(k), nxin_key_button(k, labelled)); }
 int nxin_pad_key(nxin_pad *p, int k, int down, int labelled) {
     int src = nxin_src_of_key(k);
+    if (p->battle_face_positions && src >= 0 && src < 4) {
+        p->face_labelled = labelled;
+        if (down) p->face_held |= 1u << src;
+        else p->face_held &= ~(1u << src);
+        return 1;
+    }
     uint64_t b = nxin_pad_button(p, k, labelled);
     if (!b) return p->map && src >= 0 && (p->map->set & (1u << src));   // a source mapped to NONE is still the pad's: it does nothing, and the launcher does not act on it
     if (down) p->keys |= b; else p->keys &= ~b;
@@ -107,6 +113,16 @@ void nxin_pad_out_ex(nxin_pad *p, float dz, float anti_l, float anti_r, uint64_t
     uint64_t b = p->keys | (p->lt_on ? mapped(m, SRC_L2, DM_BTN_ZL) : 0) | (p->rt_on ? mapped(m, SRC_R2, DM_BTN_ZR) : 0);
     if (p->hat_x < -0.5f) b |= mapped(m, SRC_LEFT, DM_BTN_LEFT); if (p->hat_x > 0.5f) b |= mapped(m, SRC_RIGHT, DM_BTN_RIGHT);
     if (p->hat_y < -0.5f) b |= mapped(m, SRC_UP, DM_BTN_UP); if (p->hat_y > 0.5f) b |= mapped(m, SRC_DOWN, DM_BTN_DOWN);
+    if (p->battle_face_positions) {
+        uint64_t normal = 0, positional = 0;
+        for (int src = 0; src < 4; src++) {
+            if (!(p->face_held & (1u << src))) continue;
+            normal |= nxin_pad_button(p, src_keys[src], p->face_labelled);
+            positional |= nxin_key_button(src_keys[src], 0);
+        }
+        // ZR keeps the normal map, including cancel while aiming a throw.
+        b |= ((b | normal) & (DM_BTN_ZL | DM_BTN_ZR)) == DM_BTN_ZL ? positional : normal;
+    }
     *buttons = b;
     nxin_stick_ex(p->lx, p->ly, dz, anti_l, lx, ly); nxin_stick_ex(p->rx, p->ry, dz, anti_r, rx, ry);
 }
